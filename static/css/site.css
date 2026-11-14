@@ -684,3 +684,75 @@ body{background:var(--bg-0)}
 .glass.dash-win::before,.glass.dash-win::after{display:none}
 .dash-win .metric,.dash-win .stat{background:rgba(255,255,255,.05)!important;border-color:rgba(255,255,255,.12)!important;box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none}
 .portrait{padding:0;background:transparent;border:1px solid rgba(255,255,255,.8);box-shadow:0 18px 40px -24px rgba(30,45,90,.5)}
+
+/* =================================================================
+   COMPACT TYPE & SPACING (Nov 14): smaller headings, tighter text,
+   less air between sections; mobile gets its own tighter scale.
+   ================================================================= */
+body{font-size:16px;line-height:1.58}
+p{margin:0 0 .8em}
+h1,h2,h3,h4{line-height:1.14;margin:0 0 .45em}
+h1{font-size:clamp(2rem,3.9vw,3.1rem);letter-spacing:-.03em}
+h2{font-size:clamp(1.45rem,2.4vw,2rem)}
+h3{font-size:clamp(1.05rem,1.4vw,1.18rem)}
+.lead{font-size:clamp(1rem,1.25vw,1.1rem);line-height:1.55}
+section{padding:clamp(28px,4.2vw,56px) 0}
+.hero{padding-top:clamp(28px,3.6vw,52px);padding-bottom:clamp(12px,2vw,24px)}
+.sec-head{margin-bottom:clamp(14px,2vw,24px)}
+.sec-head .lead{margin-top:.2em}
+.grid{gap:clamp(12px,1.5vw,18px)}
+.card{padding:clamp(18px,2vw,24px)}
+.card p,.case-min p{font-size:.95rem;line-height:1.5}
+.case-min{padding:22px;gap:8px}
+.case-min h3{font-size:1.1rem}
+.step-min{padding:16px 18px!important}
+.step-min p{font-size:.95rem;margin:0}
+.row{padding:16px 4px;gap:18px}
+.row-t{font-size:1.05rem}
+.row-d{font-size:.95rem;line-height:1.45}
+.facts{margin-top:22px;gap:8px 24px;font-size:.9rem}
+.btn{padding:11px 20px;font-size:.95rem}
+.btn-row{margin-top:18px;gap:10px}
+.faq summary{padding:15px 20px;font-size:1rem}
+.faq .a{padding:0 20px 16px;font-size:.95rem}
+.cta{padding:clamp(24px,3.4vw,40px)}
+.eyebrow{font-size:.74rem;margin-bottom:.6em}
+.hero-photo{width:min(340px,100%)}
+/* articles: comfortable but not oversized */
+.prose{font-size:1.02rem;line-height:1.68}
+.prose h2{font-size:clamp(1.3rem,2vw,1.6rem);margin-top:1.4em}
+.prose h3{font-size:1.1rem;margin-top:1.2em}
+.prose p,.prose li{margin-bottom:.75em}
+article h1,.post-head h1{font-size:clamp(1.8rem,3.2vw,2.6rem)!important;max-width:24ch}
+
+/* phones */
+@media (max-width:640px){
+  body{font-size:15.5px}
+  :root{--gutter:16px}
+  h1{font-size:clamp(1.75rem,8vw,2.2rem)}
+  h2{font-size:clamp(1.3rem,6vw,1.6rem)}
+  .lead{font-size:1rem}
+  section{padding:26px 0}
+  .hero{padding-top:20px}
+  .hero-photo{width:min(240px,70%)}
+  .hero-photo figcaption{font-size:.82rem}
+  .btn-row .btn{flex:1 1 auto;justify-content:center}
+  .facts{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;font-size:.85rem}
+  .card,.case-min{padding:16px}
+  .row{padding:12px 2px}
+  .faq summary{padding:13px 16px}
+  .faq .a{padding:0 16px 14px}
+  .g2,.g3,.g4{grid-template-columns:1fr}
+  .dg-wrap{padding:12px}
+  .prose{font-size:1rem;line-height:1.62}
+}
+@media (max-width:640px){
+  .grid.g4:has(.fast){grid-template-columns:1fr 1fr;gap:10px}
+  .fast{padding:14px!important}
+  .fast b{font-size:1.15rem}
+  .fast span{font-size:.82rem}
+  .row-d{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .dash-charts,.dash-tabs{display:none}
+  .dash-kpis{grid-template-columns:1fr 1fr!important}
+  .step-min p{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+}
