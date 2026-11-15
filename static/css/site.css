@@ -756,3 +756,96 @@ article h1,.post-head h1{font-size:clamp(1.8rem,3.2vw,2.6rem)!important;max-widt
   .dash-kpis{grid-template-columns:1fr 1fr!important}
   .step-min p{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 }
+
+/* =================================================================
+   NAVY + GOLD (Nov 15): deep navy field with soft glows, white heavy
+   headings with a gold second line, quiet cards with hairline borders,
+   tinted icon tiles. Compact type layer above stays in force.
+   ================================================================= */
+:root{
+  --bg-0:#0b1428; --bg-1:#101b35; --bg-2:#16233f;
+  --ink:#f4f6fb; --ink-2:#c3cbdb; --muted:#8a97b0;
+  --gold:#f5c542; --gold-2:#ffd86b; --blue:#5b8cff; --amber:#f0a83a;
+  --line:rgba(255,255,255,.09); --line-strong:rgba(255,255,255,.16);
+  --card:rgba(255,255,255,.035); --card-hover:rgba(255,255,255,.06);
+  color-scheme:dark;
+}
+html{background:var(--bg-0)!important}
+body{background:transparent!important;color:var(--ink)}
+.aurora{background:
+  radial-gradient(900px 620px at 8% -8%, rgba(56,98,220,.30) 0%, transparent 62%),
+  radial-gradient(800px 600px at 100% 6%, rgba(83,64,170,.22) 0%, transparent 60%),
+  radial-gradient(900px 700px at 50% 110%, rgba(30,60,140,.25) 0%, transparent 60%),
+  linear-gradient(180deg,#0c1630 0%,#0a1226 55%,#0b1428 100%)!important}
+.aurora .blob,.aurora .grain{display:none!important}
+
+/* type */
+h1,h2,h3,h4{color:var(--ink);font-weight:800;letter-spacing:-.03em}
+h3{font-weight:700;letter-spacing:-.01em}
+h1 .serif,h2 .serif,h1 .grad,h2 .grad,.serif.accent,.serif.grad{
+  font-family:var(--f-display)!important;font-style:normal!important;font-weight:800;font-size:1em!important;
+  color:var(--gold)!important;background:none!important;-webkit-text-fill-color:var(--gold)!important}
+p,li{color:var(--ink-2)}
+.lead{color:var(--muted)}
+.eyebrow{color:var(--gold)!important}
+.eyebrow::before{background:var(--gold)!important}
+a{color:inherit}
+.prose a,.card .more,.case-min .more,.cookie a,.form-msg.ok,.crumbs a{color:var(--gold-2)!important}
+
+/* surfaces: quiet cards with hairline borders */
+.glass,.fast,.scope-tile,.metric,.stat,.opt,.step-min,.cookie,.faq details,.dg-wrap{
+  background:var(--card)!important;border:1px solid var(--line)!important;
+  box-shadow:0 1px 0 rgba(255,255,255,.04) inset!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-radius:22px!important}
+.glass::before,.glass::after{display:none!important}
+.card-link:hover,.fast:hover,.opt:hover{background:var(--card-hover)!important;border-color:var(--line-strong)!important}
+.nav{background:rgba(11,20,40,.72)!important;border:1px solid var(--line)!important;box-shadow:0 10px 30px -18px rgba(0,0,0,.8)!important;
+  -webkit-backdrop-filter:blur(16px) saturate(140%)!important;backdrop-filter:blur(16px) saturate(140%)!important}
+.nav a{color:var(--ink-2)}
+.nav ul a:hover,.nav ul a[aria-current="page"]{background:rgba(255,255,255,.07)!important;color:var(--ink)}
+.rows .row{border-color:var(--line)!important}
+.row:hover{background:rgba(255,255,255,.03)!important}
+.row-t{color:var(--ink)}.row-n{color:var(--gold)}.row-a{color:var(--gold)}
+.site-footer{border-top:1px solid var(--line)!important;background:transparent!important}
+.site-footer a{color:var(--ink-2)}.site-footer a:hover{color:var(--ink)}
+
+/* accents */
+.fast b,.metric b,.scope-tile b,.kpi-line b,.facts b{color:var(--gold)!important}
+.step-min span{color:var(--gold)}
+.pill,.badge,.badge.teal,.badge.gold{background:rgba(255,255,255,.07)!important;color:var(--gold)!important;border:1px solid var(--line)!important}
+.pill b{background:rgba(245,197,66,.14)!important;color:var(--gold)!important}
+.icon{background:rgba(91,140,255,.16)!important;border:1px solid rgba(91,140,255,.22);border-radius:14px}
+.icon svg{stroke:#9db8ff!important}
+.grid > :nth-child(3n+2) .icon{background:rgba(240,168,58,.15)!important;border-color:rgba(240,168,58,.25)}
+.grid > :nth-child(3n+2) .icon svg{stroke:#ffc871!important}
+.dot{background:var(--gold)!important}
+
+/* buttons */
+.btn-primary{background:linear-gradient(180deg,#ffd45e,#f2b928)!important;color:#121a30!important;border:0!important;
+  box-shadow:0 10px 26px -12px rgba(245,197,66,.65)!important;font-weight:700}
+.btn-primary:hover{box-shadow:0 14px 32px -12px rgba(245,197,66,.8)!important}
+.btn-ghost,.btn-glass{background:rgba(255,255,255,.05)!important;color:var(--ink)!important;border:1px solid var(--line-strong)!important}
+.btn-ghost:hover,.btn-glass:hover{background:rgba(255,255,255,.09)!important}
+
+/* forms */
+.field input,.field select,.field textarea{background:rgba(255,255,255,.04)!important;color:var(--ink)!important;border:1px solid var(--line-strong)!important}
+.field input::placeholder,.field textarea::placeholder{color:#6f7c96}
+.field label{color:var(--ink-2)}
+.progress,.dim .bar{background:rgba(255,255,255,.08)!important}
+.progress > *,.dim .bar > *{background:var(--gold)!important}
+
+/* hero photo & dark "screens" sit naturally on navy now */
+.hero-photo img{border:1px solid var(--line-strong)!important;box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
+.hero-photo figcaption b{color:var(--ink)}
+.portrait{border:1px solid var(--line-strong)!important}
+.glass.dash-win{background:linear-gradient(180deg,#14213f,#0f1a33)!important;border:1px solid var(--line-strong)!important;
+  box-shadow:0 30px 70px -35px rgba(0,0,0,.9)!important}
+.dg-wrap{background:linear-gradient(180deg,#13203d,#0f1a33)!important}
+.cta.glass{background:linear-gradient(135deg,rgba(91,140,255,.12),rgba(245,197,66,.08))!important;border-color:var(--line-strong)!important}
+.cookie{background:#121d38!important}
+.social a{background:rgba(255,255,255,.06)!important;border:1px solid var(--line)!important;color:var(--ink-2)!important}
+.social a:hover{border-color:var(--gold)!important;color:var(--gold)!important}
+.social a svg{stroke:currentColor}
+.check li::before,.check li svg{color:var(--gold)}
+.nav-toggle{background:rgba(255,255,255,.08)!important;color:var(--ink)!important;border:1px solid var(--line-strong)!important}
+.nav.open{background:rgba(11,20,40,.96)!important}
