@@ -849,3 +849,8 @@ a{color:inherit}
 .check li::before,.check li svg{color:var(--gold)}
 .nav-toggle{background:rgba(255,255,255,.08)!important;color:var(--ink)!important;border:1px solid var(--line-strong)!important}
 .nav.open{background:rgba(11,20,40,.96)!important}
+
+/* blog cover fallback (post without image) */
+.post-card .cover{position:relative;background:radial-gradient(120% 90% at 0% 0%,rgba(56,98,220,.45),transparent 60%),radial-gradient(90% 90% at 100% 100%,rgba(245,197,66,.18),transparent 60%),linear-gradient(160deg,#0f1b3a,#0b1428)}
+.post-card .cover-fb{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;padding:20px 22px;font-weight:800;font-size:1.15rem;line-height:1.2;letter-spacing:-.02em;color:var(--gold,#f5c542)}
+.post-card .cover-fb small{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:#a3afc5}

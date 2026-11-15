@@ -5,6 +5,8 @@ date: 2026-11-14
 seo_title: Warsaw Industry Week 2026: 6 Signals for Manufacturers
 description: What the Warsaw Industry Week 2026 programme says about where European manufacturing is heading — digital product passports, IT/OT security, AI and robotics, dual-use, circularity — and what a 50–500-person manufacturer should do about it.
 excerpt: We spent the first week of November in Warsaw for Warsaw Industry Week. The conference programme read like a to-do list for mid-sized manufacturers — and almost every item on it starts with data.
+image: /static/img/blog/warsaw-industry-week-2026-signals.jpg
+image_alt: Warsaw Industry Week 2026: six signals for mid-sized manufacturers
 status: publish
 ---
 

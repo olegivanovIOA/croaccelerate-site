@@ -155,7 +155,7 @@ def process_body(body, wp_host, post_slugs=None):
         while hid in used:
             hid += "-2"
         used.add(hid)
-        toc.append((hid, text))
+        toc.append((hid, re.sub(r"^\d+[.)]\s+", "", text)))
         attrs = re.sub(r'\sid="[^"]*"', "", attrs)
         return f'<h2 id="{hid}"{attrs}>{inner}</h2>'
 
@@ -294,15 +294,16 @@ def build_blog(posts, cats):
     for p in posts:
         path = f"/blog/{p['slug']}/"
         related = [r for r in posts if r is not p and (p["category"] and r["category"] == p["category"])][:3] or [r for r in posts if r is not p][:3]
+        img_abs = (SITE + p["image"] if (p["image"] or "").startswith("/") else p["image"]) or SITE + CFG["default_og_image"]
         article = {
             "@context": "https://schema.org", "@type": "BlogPosting", "headline": p["title"][:110],
             "description": p["description"], "datePublished": p["date"], "dateModified": p.get("modified") or p["date"],
             "author": {"@id": SITE + "/#oleg"}, "publisher": {"@id": SITE + "/#org"},
-            "mainEntityOfPage": SITE + path, "image": p["image"] or SITE + CFG["default_og_image"],
+            "mainEntityOfPage": SITE + path, "image": img_abs,
         }
         page = page_ctx(path, p["seo_title"], p["description"], "blog_post", "blog",
                         schema=[article, person_schema(), crumbs_schema([("Home", "/"), ("Blog", "/blog/"), (p["title"], path)])],
-                        og_type="article", og_image=p["image"], content_group="blog")
+                        og_type="article", og_image=img_abs, content_group="blog")
         render("blog_post.html", path, page, priority="0.6", lastmod=(p.get("modified") or p["date"])[:10], p=p, related=related)
 
     # RSS

@@ -5,6 +5,8 @@ date: 2026-10-27
 seo_title: CRO Accelerate Relaunch: AI, Data and Five Real Cases
 description: We rebuilt croaccelerate.com around what we actually do now — fractional innovation leadership, AI agents, AI offices and live management data — and published five anonymised cases from ten months of hands-on work.
 excerpt: For ten months we built instead of writing about building. The new site shows what came out of it — five anonymised cases, the services behind them and how we look at a company.
+image: /static/img/blog/new-site-ten-months-of-work.jpg
+image_alt: CRO Accelerate relaunch: ten months of work we can finally show
 status: publish
 ---
 

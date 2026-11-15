@@ -5,6 +5,8 @@ date: 2026-10-25
 seo_title: Why Departmental KPIs Fail the Business — and How to Fix the Seams
 description: When every team hits its KPI but the company misses its target, the problem sits between departments. How to find value leaks at the seams and fix them with shared live data.
 excerpt: Procurement saves, marketing delivers leads, production hits output — and the business still misses. The problem is rarely people. It is the seams between functions.
+image: /static/img/blog/every-department-hit-its-kpi.jpg
+image_alt: Every KPI green, company missed its number
 status: publish
 ---
 

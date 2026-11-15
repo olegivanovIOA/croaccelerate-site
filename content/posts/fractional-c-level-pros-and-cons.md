@@ -5,6 +5,8 @@ date: 2026-11-15
 seo_title: Fractional C-Level: Pros, Cons and When It Works
 description: An honest look at fractional executives — fractional CFO, CMO, CTO, CRO or Chief Innovation Officer — for companies of 50–500 people: real benefits, real downsides, and the five rules that decide whether it pays off.
 excerpt: A fractional executive gives you senior judgment without a full-time salary. It also gives you less availability and a new kind of accountability problem. Here is when the trade is worth it — and how to set it up so it is.
+image: /static/img/blog/fractional-c-level-pros-and-cons.jpg
+image_alt: Fractional C-level: senior judgment without the full-time hire
 status: publish
 ---
 
