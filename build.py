@@ -30,6 +30,106 @@ DIST = ROOT / "dist"
 sys.path.insert(0, str(ROOT))
 import content as C  # noqa: E402
 
+
+# ---------------- cases as files: content/cases/<slug>.md ----------------
+# Новые кейсы добавляются файлом (черновик готовит CRO-агент Офиса, Олег проверяет и кладёт в content/cases/).
+# Формат — см. content/cases/README.md. Кейсы из content.py остаются как есть; файлы добавляются после них.
+CASE_SECTIONS = {"challenge": "challenge", "the challenge": "challenge", "what we did": "approach", "approach": "approach",
+                 "results": "results", "what didn't go to plan": "honest", "what did not go to plan": "honest", "lesson": "lesson"}
+
+
+def _md_inline(text: str) -> str:
+    """Кейс-шаблон экранирует текст, поэтому markdown-разметку убираем: **x** → x, [t](u) → t."""
+    text = re.sub(r"\*\*(.+?)\*\*|__(.+?)__", lambda m: m.group(1) or m.group(2), text)
+    text = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", text)
+    return " ".join(text.split())
+
+
+def parse_case_md(raw: str, stem: str) -> dict | None:
+    meta, body = {}, raw
+    if raw.lstrip().startswith("---"):
+        _, fm, body = raw.lstrip().split("---", 2)
+        for line in fm.strip().splitlines():
+            if ":" in line and not line.lstrip().startswith("#"):
+                k, v = line.split(":", 1)
+                meta[k.strip()] = v.strip().strip('"')
+    if meta.get("status", "publish") != "publish":
+        return None
+    sec, sub, parts = None, None, {"challenge": [], "approach": [], "results": [], "honest": [], "lesson": []}
+    for line in body.splitlines():
+        h2 = re.match(r"^##\s+(.+?)\s*$", line)
+        h3 = re.match(r"^###\s+(.+?)\s*$", line)
+        if h2 and not line.startswith("###"):
+            sec, sub = CASE_SECTIONS.get(h2.group(1).strip().lower().rstrip(".")), None
+            continue
+        if sec == "approach" and h3:
+            sub = [_md_inline(h3.group(1)), []]
+            parts["approach"].append(sub)
+            continue
+        if sec is None or not line.strip():
+            if sec == "approach" and sub and sub[1] and not line.strip():
+                sub[1].append("")
+            continue
+        if sec == "results":
+            m = re.match(r"^\s*[-*]\s+(.*)", line)
+            if m:
+                parts["results"].append(m.group(1))
+            elif parts["results"]:
+                parts["results"][-1] += " " + line.strip()
+        elif sec == "approach":
+            if sub is not None:
+                sub[1].append(line.strip())
+        else:
+            parts[sec].append(line.strip())
+
+    def pairs(v: str):
+        out = []
+        for item in (v or "").split(";;"):
+            if "|" in item:
+                a, b = item.split("|", 1)
+                out.append((a.strip(), b.strip()))
+        return out
+
+    slug = meta.get("slug") or stem
+    title = _md_inline(meta.get("title", slug))
+    case = {
+        "slug": slug, "short": meta.get("short", title), "title": title,
+        "seo_title": meta.get("seo_title", f"Case: {title}")[:65], "seo_desc": meta.get("seo_desc", meta.get("description", ""))[:160],
+        "industry": meta.get("industry", ""), "client": meta.get("client", ""), "role": meta.get("role", ""),
+        "duration": meta.get("duration", ""), "badge": meta.get("badge", "Case"),
+        "metrics": pairs(meta.get("metrics", ""))[:3], "scope": pairs(meta.get("scope", "")),
+        "challenge": _md_inline(" ".join(parts["challenge"])),
+        "approach": [(t, _md_inline(" ".join(x for x in d if x))) for t, d in parts["approach"]],
+        "results": [_md_inline(r) for r in parts["results"]],
+        "honest": _md_inline(" ".join(parts["honest"])), "lesson": _md_inline(" ".join(parts["lesson"])),
+        "stack": [x.strip() for x in meta.get("stack", "").split(",") if x.strip()],
+        "date": meta.get("date", ""), "source": "file",
+    }
+    missing = [k for k in ("title", "challenge", "approach", "results", "lesson") if not case[k]]
+    if missing:
+        print(f"[warn] case {stem}: missing {', '.join(missing)} — skipped")
+        return None
+    return case
+
+
+def load_file_cases():
+    folder = ROOT / "content/cases"
+    known = {c["slug"] for c in C.CASES}
+    added = []
+    for f in sorted(folder.glob("*.md")) if folder.exists() else []:
+        if f.name.lower() == "readme.md":
+            continue
+        c = parse_case_md(f.read_text(encoding="utf-8"), f.stem)
+        if c and c["slug"] not in known:
+            known.add(c["slug"])
+            added.append(c)
+    added.sort(key=lambda c: c.get("date", ""))
+    C.CASES = list(C.CASES) + added
+    return added
+
+
+FILE_CASES = load_file_cases()
+
 CFG = json.loads((ROOT / "site.config.json").read_text(encoding="utf-8"))
 # environment overrides (GitHub → Settings → Secrets and variables → Actions → Variables)
 for key, env in [("gtm_id", "GTM_ID"), ("lead_endpoint", "LEAD_ENDPOINT"), ("wp_api", "WP_API"), ("site_url", "SITE_URL")]:
@@ -438,7 +538,7 @@ def main():
     build_blog(posts, cats)
     build_pages(posts)
     build_tech(posts)
-    print(f"Built {len(SITEMAP)} indexable pages, {len(posts)} posts → {DIST}  (build {BUILD_ID})")
+    print(f"Built {len(SITEMAP)} indexable pages, {len(posts)} posts, {len(C.CASES)} cases ({len(FILE_CASES)} from files) → {DIST}  (build {BUILD_ID})")
 
 
 if __name__ == "__main__":
